@@ -144,7 +144,7 @@ function StatusBadge({ value }) {
 
 // ─── Task Modal ───────────────────────────────────────────────────────────────
 
-function TaskModal({ task, onClose, onSave, saving }) {
+function TaskModal({ task, onClose, onSave, saving, saveError }) {
   const isEditing = !!task?.id;
   const [form, setForm] = useState(
     isEditing
@@ -200,6 +200,12 @@ function TaskModal({ task, onClose, onSave, saving }) {
         </div>
 
         <form onSubmit={handleSubmit} className="td-modal-body">
+          {saveError && (
+            <div className="td-form-error" role="alert">
+              {saveError}
+            </div>
+          )}
+
           {/* Title */}
           <div className="td-field td-field--full">
             <label htmlFor="td-title">Task Title <span className="td-required">*</span></label>
@@ -526,6 +532,7 @@ export default function TodoPage({ user }) {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
   const [activeTab, setActiveTab] = useState('active'); // 'active' | 'archive'
 
   // Modal state
@@ -559,17 +566,28 @@ export default function TodoPage({ user }) {
 
   const handleSave = async (formData) => {
     setSaving(true);
+    setSaveError('');
     const isEditing = !!editingTask?.id;
     const payload = { ...formData, user_id: user.id };
 
     if (isEditing) {
       const { error } = await supabase.from('todo_tasks').update(payload).eq('id', editingTask.id);
-      if (!error) {
-        setTasks(prev => prev.map(t => t.id === editingTask.id ? { ...t, ...payload } : t));
+      if (error) {
+        setSaveError(error.message);
+        setSaving(false);
+        return;
       }
+
+      setTasks(prev => prev.map(t => t.id === editingTask.id ? { ...t, ...payload } : t));
     } else {
       const { data, error } = await supabase.from('todo_tasks').insert([{ ...payload, archived: false }]).select();
-      if (!error && data) setTasks(prev => [data[0], ...prev]);
+      if (error) {
+        setSaveError(error.message);
+        setSaving(false);
+        return;
+      }
+
+      if (data) setTasks(prev => [data[0], ...prev]);
     }
 
     setSaving(false);
@@ -628,9 +646,9 @@ export default function TodoPage({ user }) {
 
   // ── Open Modals ────────────────────────────────────────────────────────────
 
-  const openCreate = () => { setEditingTask(null); setModalOpen(true); };
-  const openEdit   = (task) => { setEditingTask(task); setModalOpen(true); };
-  const closeModal = () => { setModalOpen(false); setEditingTask(null); };
+  const openCreate = () => { setEditingTask(null); setSaveError(''); setModalOpen(true); };
+  const openEdit   = (task) => { setEditingTask(task); setSaveError(''); setModalOpen(true); };
+  const closeModal = () => { setModalOpen(false); setEditingTask(null); setSaveError(''); };
 
   // ── Filtering ──────────────────────────────────────────────────────────────
 
@@ -851,6 +869,7 @@ export default function TodoPage({ user }) {
           onClose={closeModal}
           onSave={handleSave}
           saving={saving}
+          saveError={saveError}
         />
       )}
 
