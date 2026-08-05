@@ -1198,3 +1198,1049 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Global App Page Navigation Bar
+   ========================================================================== */
+
+.app-page-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 2rem;
+  background: rgba(8, 12, 20, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+
+    svg {
+      color: var(--excel-accent);
+      filter: drop-shadow(0 0 6px var(--excel-accent-glow));
+    }
+
+    span {
+      background: linear-gradient(to right, #ffffff, #a7f3d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-left: 1rem;
+  }
+}
+
+.app-nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--border-radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+
+  svg { opacity: 0.7; transition: var(--transition-smooth); }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    svg { opacity: 1; }
+  }
+
+  &.is-active {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--excel-accent);
+    border-color: rgba(16, 185, 129, 0.2);
+    svg { opacity: 1; color: var(--excel-accent); }
+  }
+}
+
+.app-page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   To-Do Page — Container & Layout
+   ========================================================================== */
+
+.td-container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   To-Do — Stats Grid
+   ========================================================================== */
+
+.td-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.td-stat-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.13);
+    background: var(--bg-card-hover);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.td-stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg { width: 19px; height: 19px; }
+
+  &--total    { background: rgba(255,255,255,0.05); color: var(--text-main); }
+  &--progress { background: rgba(59,130,246,0.1);  color: var(--accent-blue); animation: pulse-glow-blue 2s infinite ease-in-out; }
+  &--done     { background: rgba(16,185,129,0.1);  color: var(--excel-accent); }
+  &--overdue  { background: rgba(239,68,68,0.1);   color: var(--accent-red); }
+  &--archive  { background: rgba(167,139,250,0.1); color: #a78bfa; }
+}
+
+.td-stat-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.td-stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.td-stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.1rem;
+}
+
+/* ==========================================================================
+   To-Do — Control Panel
+   ========================================================================== */
+
+.td-control-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.td-control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  &--top { justify-content: space-between; }
+
+  &--filters {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+  }
+}
+
+.td-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  max-width: 480px;
+
+  & > svg:first-child {
+    position: absolute;
+    left: 0.85rem;
+    color: var(--text-sub);
+    pointer-events: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.65rem 2.5rem 0.65rem 2.5rem;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    color: var(--text-main);
+    font-size: 0.875rem;
+    outline: none;
+    transition: var(--transition-smooth);
+
+    &::placeholder { color: var(--text-sub); }
+    &:focus {
+      border-color: var(--excel-accent);
+      background: rgba(0,0,0,0.35);
+      box-shadow: 0 0 0 3px var(--excel-accent-glow);
+    }
+  }
+
+  .td-clear-search {
+    position: absolute;
+    right: 0.6rem;
+    background: none;
+    border: none;
+    color: var(--text-sub);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 0.2rem;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+
+    &:hover { color: var(--text-main); background: rgba(255,255,255,0.08); }
+  }
+}
+
+.td-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0.65rem 2.2rem 0.65rem 1rem;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    color: var(--text-main);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition-smooth);
+
+    &:focus {
+      border-color: var(--excel-accent);
+      box-shadow: 0 0 0 3px var(--excel-accent-glow);
+    }
+    option { background: #0d121f; color: var(--text-main); }
+  }
+
+  & > svg:last-child {
+    position: absolute;
+    right: 0.6rem;
+    color: var(--text-muted);
+    pointer-events: none;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.td-filter-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.td-result-count {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   To-Do — Tab Switcher (Active / Archive)
+   ========================================================================== */
+
+.td-tab-switcher {
+  display: flex;
+  gap: 0.25rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+.td-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+
+  &:hover { background: rgba(255,255,255,0.04); color: var(--text-main); }
+
+  &.is-active {
+    background: rgba(16,185,129,0.1);
+    border-color: rgba(16,185,129,0.25);
+    color: var(--excel-accent);
+  }
+}
+
+.td-tab-count {
+  background: rgba(255,255,255,0.08);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  min-width: 20px;
+  text-align: center;
+
+  .td-tab.is-active & {
+    background: rgba(16,185,129,0.18);
+    color: var(--excel-accent);
+  }
+}
+
+/* ==========================================================================
+   To-Do — Shared Button System
+   ========================================================================== */
+
+.td-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--border-radius-md);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+
+  &--primary {
+    background: var(--excel-accent);
+    color: white;
+    border-color: var(--excel-accent);
+
+    &:hover:not(:disabled) {
+      background: var(--excel-accent-hover);
+      box-shadow: 0 0 16px var(--excel-accent-glow);
+    }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+
+  &--ghost {
+    background: rgba(255,255,255,0.04);
+    color: var(--text-muted);
+    border-color: var(--border-color);
+
+    &:hover:not(:disabled) {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-main);
+      border-color: rgba(255,255,255,0.15);
+    }
+  }
+
+  &--danger {
+    background: rgba(239,68,68,0.1);
+    color: var(--accent-red);
+    border-color: rgba(239,68,68,0.25);
+
+    &:hover:not(:disabled) {
+      background: var(--accent-red);
+      color: white;
+      border-color: var(--accent-red);
+      box-shadow: 0 0 12px var(--accent-red-glow);
+    }
+  }
+
+  &--create {
+    padding: 0.65rem 1.4rem;
+    font-size: 0.9rem;
+    box-shadow: 0 0 20px rgba(16,185,129,0.1);
+  }
+
+  &--sm {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   To-Do — Task Cards Grid
+   ========================================================================== */
+
+.td-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.td-task-card {
+  display: flex;
+  align-items: stretch;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+  animation: card-slide-in 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+
+  &:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(255,255,255,0.12);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+  }
+
+  &.is-completed {
+    opacity: 0.65;
+    &:hover { opacity: 0.85; }
+  }
+
+  &.is-overdue {
+    border-color: rgba(239,68,68,0.2);
+    background: rgba(239,68,68,0.02);
+  }
+}
+
+.td-card-accent {
+  width: 4px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.td-card-main {
+  flex: 1;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.td-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.td-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.td-card-index {
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  font-weight: 700;
+  font-family: monospace;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.td-card-title {
+  font-size: 0.975rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.4;
+
+  &.is-struck {
+    text-decoration: line-through;
+    color: var(--text-sub);
+  }
+}
+
+.td-card-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.td-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.15rem;
+}
+
+.td-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.775rem;
+  color: var(--text-sub);
+  font-weight: 500;
+
+  svg { opacity: 0.7; }
+
+  &.td-meta-category {
+    background: rgba(59,130,246,0.08);
+    color: var(--accent-blue);
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+    font-weight: 600;
+  }
+}
+
+.td-card-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.1rem;
+
+  svg { color: var(--text-sub); opacity: 0.7; flex-shrink: 0; }
+}
+
+.td-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  transition: var(--transition-smooth);
+
+  &:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-main);
+  }
+}
+
+/* ==========================================================================
+   To-Do — Badges
+   ========================================================================== */
+
+.td-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.overdue-badge {
+  background: rgba(239,68,68,0.12) !important;
+  color: #f87171 !important;
+  border-color: rgba(239,68,68,0.25) !important;
+  animation: pulse-text 1.5s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   To-Do — Card Action Bar
+   ========================================================================== */
+
+.td-card-actions {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-left: 1px solid var(--border-color);
+  background: rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+
+.td-action-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.td-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  background: transparent;
+  color: var(--text-sub);
+  padding: 0.35rem 0.5rem;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+
+  &--icon {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: var(--border-radius-sm);
+
+    &:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-main);
+      border-color: rgba(255,255,255,0.1);
+    }
+  }
+
+  &--check {
+    background: rgba(16,185,129,0.08);
+    color: var(--excel-accent);
+    border-color: rgba(16,185,129,0.2);
+    padding: 0.45rem 0.75rem;
+    font-size: 0.78rem;
+    border-radius: var(--border-radius-md);
+    width: auto;
+
+    &:hover {
+      background: var(--excel-accent);
+      color: white;
+      border-color: var(--excel-accent);
+      box-shadow: 0 0 10px var(--excel-accent-glow);
+    }
+  }
+
+  &--uncheck {
+    background: rgba(255,255,255,0.04);
+    color: var(--text-muted);
+    border-color: var(--border-color);
+    padding: 0.45rem 0.75rem;
+    font-size: 0.78rem;
+    border-radius: var(--border-radius-md);
+    width: auto;
+
+    &:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-main);
+      border-color: rgba(255,255,255,0.15);
+    }
+  }
+
+  &--delete:hover {
+    background: rgba(239,68,68,0.12);
+    color: var(--accent-red);
+    border-color: rgba(239,68,68,0.25);
+  }
+}
+
+/* ==========================================================================
+   To-Do — Empty State
+   ========================================================================== */
+
+.td-empty-state {
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--text-muted);
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+
+  svg {
+    width: 52px;
+    height: 52px;
+    color: var(--text-sub);
+    margin-bottom: 0.5rem;
+  }
+
+  p { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); }
+}
+
+/* ==========================================================================
+   To-Do — Spinner
+   ========================================================================== */
+
+.td-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.15);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s infinite linear;
+  display: inline-block;
+  flex-shrink: 0;
+
+  &--lg {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+    border-top-color: var(--excel-accent);
+  }
+}
+
+/* ==========================================================================
+   To-Do — Task Modal
+   ========================================================================== */
+
+.td-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 8, 16, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: modal-fade-in 0.15s ease-out forwards;
+}
+
+.td-modal {
+  background: #0d1321;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.65), 0 0 0 1px rgba(16,185,129,0.06);
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modal-slide-up 0.2s cubic-bezier(0.4,0,0.2,1) forwards;
+
+  &--confirm {
+    max-width: 420px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+}
+
+.td-confirm-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-red);
+
+  svg { width: 22px; height: 22px; }
+}
+
+.td-confirm-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.td-confirm-msg {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.td-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  background: #0d1321;
+  z-index: 10;
+}
+
+.td-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  svg { color: var(--excel-accent); width: 22px; height: 22px; }
+
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+  }
+}
+
+.td-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+
+  &:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-main);
+    border-color: rgba(255,255,255,0.15);
+  }
+}
+
+.td-modal-body {
+  padding: 1.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.td-modal-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   To-Do — Form Fields (Modal)
+   ========================================================================== */
+
+.td-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  &--full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  input, textarea {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    color: var(--text-main);
+    font-size: 0.875rem;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: var(--transition-smooth);
+    padding: 0.65rem 0.9rem;
+    width: 100%;
+
+    &::placeholder { color: var(--text-sub); }
+
+    &:focus {
+      border-color: var(--excel-accent);
+      background: rgba(0,0,0,0.4);
+      box-shadow: 0 0 0 3px var(--excel-accent-glow);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.55;
+  }
+
+  .td-select-wrapper {
+    width: 100%;
+    select { padding-right: 2.2rem; }
+  }
+}
+
+.td-field-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.td-date-input {
+  cursor: pointer;
+
+  &::-webkit-calendar-picker-indicator {
+    filter: invert(1) sepia(50%) saturate(1000%) hue-rotate(110deg);
+    opacity: 0.6;
+    cursor: pointer;
+
+    &:hover { opacity: 1; }
+  }
+}
+
+.td-required {
+  color: var(--accent-red);
+  margin-left: 0.1rem;
+}
+
+.td-hint {
+  font-size: 0.72rem;
+  color: var(--text-sub);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 0.3rem;
+}
+
+/* ==========================================================================
+   To-Do — New Animations
+   ========================================================================== */
+
+@keyframes card-slide-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modal-slide-up {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pulse-glow-blue {
+  0%,100% { box-shadow: 0 0 5px rgba(59,130,246,0.1); }
+  50%      { box-shadow: 0 0 15px rgba(59,130,246,0.3); }
+}
+
+/* ==========================================================================
+   To-Do — Responsive Adaptations
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .td-container { padding: 1.25rem 1rem; gap: 1rem; }
+
+  .td-task-card { flex-direction: column; }
+  .td-card-accent { width: 100%; height: 3px; }
+
+  .td-card-actions {
+    flex-direction: row;
+    border-left: none;
+    border-top: 1px solid var(--border-color);
+    padding: 0.65rem 1rem;
+    justify-content: space-between;
+  }
+
+  .td-action-group { flex-direction: row; }
+
+  .app-page-nav {
+    padding: 0.65rem 1rem;
+    gap: 0.75rem;
+
+    &__brand span { display: none; }
+    &__tabs { margin-left: 0; }
+  }
+
+  .td-modal-body { grid-template-columns: 1fr; }
+  .td-field-row  { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .td-stats-grid { grid-template-columns: 1fr 1fr; }
+
+  .td-control-row--top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .td-search-wrapper { max-width: none; }
+
+  .td-btn--create { width: 100%; justify-content: center; }
+
+  .td-control-row--filters {
+    flex-direction: column;
+    align-items: stretch;
+
+    .td-select-wrapper {
+      width: 100%;
+      select { width: 100%; }
+    }
+
+    .td-filter-meta { margin-left: 0; }
+  }
+}
+
+@media (max-width: 400px) {
+  .td-stats-grid { grid-template-columns: 1fr; }
+}
